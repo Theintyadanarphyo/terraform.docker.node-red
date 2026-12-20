@@ -17,9 +17,6 @@ jobs:
     name: Terraform CI/CD
     runs-on: self-hosted
 
-    env:
-      DOCKER_HOST: unix:///Users/miller/.docker/run/docker.sock
-
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -28,7 +25,9 @@ jobs:
         uses: hashicorp/setup-terraform@v3
 
       - name: Check Docker
-        run: docker version
+        run: |
+          export DOCKER_HOST="unix://$HOME/.docker/run/docker.sock"
+          docker version
 
       - name: Terraform Format
         run: terraform fmt -check -recursive
